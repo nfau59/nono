@@ -60,9 +60,9 @@ class KnowledgeTest(TempHome):
         cfg = Config()
         folder = os.path.join(self.home, "notes")
         os.makedirs(os.path.join(folder, ".git"))
-        with open(os.path.join(folder, "weekly.md"), "w") as f:
+        with open(os.path.join(folder, "weekly.md"), "w", encoding="utf-8") as f:
             f.write("# 周报写法\n\n先写结论，再写数据和风险。")
-        with open(os.path.join(folder, ".git", "x.md"), "w") as f:
+        with open(os.path.join(folder, ".git", "x.md"), "w", encoding="utf-8") as f:
             f.write("secret 周报")
         with open(os.path.join(folder, "img.png"), "wb") as f:
             f.write(b"\x89PNG")

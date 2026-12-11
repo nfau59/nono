@@ -179,7 +179,7 @@ class Runner:
         lines: list[str] = []
         with open(self.log_path(row["id"]), "w", encoding="utf-8") as log:
             proc = subprocess.Popen(cmd, cwd=workdir, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                                    stderr=subprocess.STDOUT, text=True, errors="replace", bufsize=1,
+                                    stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", bufsize=1,
                                     start_new_session=True)
             with self._lock:
                 self._procs[row["id"]] = proc
