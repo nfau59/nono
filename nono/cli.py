@@ -7,6 +7,7 @@ import os
 import socket
 import sys
 import threading
+import time
 import webbrowser
 
 from . import __version__
@@ -47,6 +48,15 @@ def serve(args) -> None:
     if args.host not in ("127.0.0.1", "localhost", "::1"):
         token = app.config.ensure_token()
         print("On your phone (same network): http://%s:%d/?token=%s" % (_lan_ip(), port, token))
+    parent = os.environ.get("NONO_PARENT_PID")
+    if parent:
+        # Started by the desktop app: quit with it, even if it is force-closed.
+        def watch():
+            while True:
+                time.sleep(2)
+                if os.getppid() != int(parent):
+                    os._exit(0)
+        threading.Thread(target=watch, daemon=True).start()
     if not args.no_browser:
         threading.Timer(0.6, lambda: webbrowser.open(local)).start()
     try:

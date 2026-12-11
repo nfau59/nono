@@ -11,7 +11,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
     var server: Process?
     var port = defaultPort
 
+    var sigterm: DispatchSourceSignal?
+
     func applicationDidFinishLaunching(_ notification: Notification) {
+        signal(SIGTERM, SIG_IGN)
+        sigterm = DispatchSource.makeSignalSource(signal: SIGTERM, queue: .main)
+        sigterm?.setEventHandler { NSApp.terminate(nil) }
+        sigterm?.resume()
         buildMenu()
         window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1180, height: 780),
                           styleMask: [.titled, .closable, .miniaturizable, .resizable],
@@ -55,6 +61,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKUIDelegate, WKNaviga
         env["PYTHONPATH"] = resources
         env["PYTHONDONTWRITEBYTECODE"] = "1"
         env["PATH"] = shellPath  // so installed agents (claude, codex…) are found
+        env["NONO_PARENT_PID"] = String(getpid())  // the server exits if this app dies
         p.environment = env
         p.standardOutput = FileHandle.nullDevice
         let err = Pipe()
