@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nono-assistant"
+dynamic = ["version"]
+description = "A local-first personal assistant workbench: chat, knowledge base, memory, agents, self-improvement and a dashboard."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.9"
+dependencies = []
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Environment :: Web Environment",
+  "Topic :: Office/Business",
+]
+
+[project.urls]
+Homepage = "https://github.com/nfau59/nono"
+
+[project.scripts]
+nono = "nono.cli:main"
+
+[tool.setuptools]
+packages = ["nono"]
+
+[tool.setuptools.dynamic]
+version = { attr = "nono.__version__" }
+
+[tool.setuptools.package-data]
+nono = ["web/*"]
